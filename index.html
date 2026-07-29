@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06152f" />
+  <meta name="description" content="PIX da debutante Laura - 15 anos" />
+  <title>PIX da Debutante | Laura 15 anos</title>
+
+  <style>
+    :root {
+      --azul-noite: #031027;
+      --azul-profundo: #071b3e;
+      --azul-real: #0d42a8;
+      --azul-claro: #88a9ff;
+      --prata: #eef3ff;
+      --prata-escuro: #aebbd4;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--branco);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(31, 85, 210, 0.25), transparent 35%),
+        radial-gradient(circle at 10% 85%, rgba(25, 91, 220, 0.2), transparent 35%),
+        linear-gradient(160deg, #020918 0%, var(--azul-noite) 48%, #061938 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.3;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at center, black, transparent 85%);
+    }
+
+    .pagina {
+      width: min(100%, 760px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cartao {
+      position: relative;
+      width: 100%;
+      padding: 44px 24px 34px;
+      text-align: center;
+      border: 1px solid rgba(232, 239, 255, 0.55);
+      border-radius: 180px 180px 36px 36px;
+      background:
+        linear-gradient(180deg, rgba(10, 33, 73, 0.92), rgba(2, 13, 34, 0.96));
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 5px rgba(255,255,255,0.025),
+        inset 0 0 55px rgba(89, 131, 232, 0.08);
+      overflow: hidden;
+    }
+
+    .cartao::before,
+    .cartao::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(223, 233, 255, 0.8);
+      font-size: 22px;
+      text-shadow: 0 0 12px rgba(136, 169, 255, 0.9);
+    }
+
+    .cartao::before {
+      top: 90px;
+      left: 24px;
+    }
+
+    .cartao::after {
+      right: 24px;
+      bottom: 130px;
+    }
+
+    .flores {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      object-fit: cover;
+      opacity: 0.2;
+      filter: saturate(1.15) contrast(1.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .flores.topo {
+      top: -62px;
+      right: -54px;
+    }
+
+    .flores.rodape {
+      left: -58px;
+      bottom: -70px;
+      transform: rotate(180deg);
+    }
+
+    .monograma {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(238, 243, 255, 0.65);
+      border-radius: 50%;
+      color: var(--prata);
+      font-size: 32px;
+      font-style: italic;
+      box-shadow: 0 0 25px rgba(124, 159, 255, 0.18);
+      background: rgba(255,255,255,0.025);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 13vw, 6rem);
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      background: linear-gradient(180deg, #ffffff 0%, #aebbd4 48%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+
+    .idade {
+      margin: 12px 0 26px;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-style: italic;
+      color: #dce5f8;
+      letter-spacing: 0.04em;
+    }
+
+    .divisor {
+      width: min(370px, 82%);
+      height: 1px;
+      margin: 0 auto 26px;
+      background: linear-gradient(90deg, transparent, var(--prata), transparent);
+      position: relative;
+    }
+
+    .divisor::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 12px;
+      background: #081b3c;
+      color: var(--prata);
+    }
+
+    .subtitulo {
+      margin: 0 0 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--azul-claro);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.65rem, 6vw, 2.45rem);
+      font-weight: 500;
+      color: var(--prata);
+    }
+
+    .mensagem {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1rem, 3.7vw, 1.15rem);
+      line-height: 1.65;
+      color: #e5eafa;
+    }
+
+    .mensagem strong {
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.08em;
+    }
+
+    .pix-box {
+      width: min(520px, 100%);
+      margin: 0 auto;
+      padding: 22px 16px;
+      border: 1px solid rgba(201, 214, 243, 0.3);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .pix-label {
+      margin-bottom: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #acbce0;
+    }
+
+    .pix-chave {
+      margin: 0 0 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      word-break: break-all;
+      color: #ffffff;
+    }
+
+    .botao-copiar {
+      appearance: none;
+      border: 0;
+      width: min(100%, 360px);
+      min-height: 58px;
+      padding: 16px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #061431;
+      background: linear-gradient(135deg, #ffffff 0%, #c7d4f2 48%, #ffffff 100%);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255,255,255,0.9) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .botao-copiar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.43);
+    }
+
+    .botao-copiar:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .botao-copiar:focus-visible {
+      outline: 3px solid var(--azul-claro);
+      outline-offset: 4px;
+    }
+
+    .rodape-texto {
+      margin-top: 22px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #95a5c6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 1000;
+      transform: translate(-50%, 120px);
+      width: min(calc(100% - 32px), 460px);
+      padding: 15px 18px;
+      border: 1px solid rgba(255,255,255,0.26);
+      border-radius: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      text-align: center;
+      color: #fff;
+      background: rgba(4, 19, 48, 0.96);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .toast.ativo {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @media (max-width: 560px) {
+      .pagina {
+        padding: 14px 10px 26px;
+      }
+
+      .cartao {
+        padding: 38px 16px 28px;
+        border-radius: 120px 120px 28px 28px;
+      }
+
+      .flores {
+        width: 145px;
+        height: 145px;
+      }
+
+      .monograma {
+        width: 54px;
+        height: 54px;
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <section class="cartao" aria-labelledby="titulo-principal">
+      <img class="flores topo" src="convite-laura.jpeg" alt="" aria-hidden="true" />
+      <img class="flores rodape" src="convite-laura.jpeg" alt="" aria-hidden="true" />
+
+      <div class="monograma" aria-hidden="true">L</div>
+      <h1 id="titulo-principal">Laura</h1>
+      <p class="idade">15 anos</p>
+
+      <div class="divisor" aria-hidden="true"></div>
+
+      <p class="subtitulo">PIX da debutante</p>
+      <h2>Um gesto de carinho</h2>
+
+      <p class="mensagem">
+        <strong>“Qualquer presente é bem-vindo, mas o que vale é a sua presença.”</strong><br />
+        Caso queira presentear a Laura por PIX, basta tocar no botão abaixo para copiar a chave.
+      </p>
+
+      <div class="pix-box">
+        <div class="pix-label">Chave PIX</div>
+        <p class="pix-chave" id="pixVisivel">13813855678</p>
+
+        <button class="botao-copiar" id="botaoCopiar" type="button">
+          Copiar chave PIX
+        </button>
+      </div>
+
+      <p class="rodape-texto">
+        Com carinho, Laura e família.<br />
+        Obrigada por fazer parte deste momento especial.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    ✓ Chave PIX copiada com sucesso!
+  </div>
+
+  <script>
+    const CHAVE_PIX = "13813855678";
+
+    const botaoCopiar = document.getElementById("botaoCopiar");
+    const pixVisivel = document.getElementById("pixVisivel");
+    const toast = document.getElementById("toast");
+
+    pixVisivel.textContent = CHAVE_PIX;
+
+    function mostrarConfirmacao() {
+      toast.classList.add("ativo");
+      clearTimeout(window.tempoToast);
+      window.tempoToast = setTimeout(() => {
+        toast.classList.remove("ativo");
+      }, 2800);
+    }
+
+    async function copiarChavePix() {
+      try {
+        await navigator.clipboard.writeText(CHAVE_PIX);
+        mostrarConfirmacao();
+      } catch (erro) {
+        const campoTemporario = document.createElement("textarea");
+        campoTemporario.value = CHAVE_PIX;
+        campoTemporario.setAttribute("readonly", "");
+        campoTemporario.style.position = "fixed";
+        campoTemporario.style.opacity = "0";
+        document.body.appendChild(campoTemporario);
+        campoTemporario.select();
+        document.execCommand("copy");
+        document.body.removeChild(campoTemporario);
+        mostrarConfirmacao();
+      }
+    }
+
+    botaoCopiar.addEventListener("click", copiarChavePix);
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+COMO PERSONALIZAR
+
+1. Abra o arquivo index.html em um editor de texto.
+2. Procure pela constante CHAVE_PIX.
+3. Troque o número informado pela chave PIX real.
+4. Salve o arquivo.
+5. Envie a pasta inteira ao Netlify, ou arraste o arquivo ZIP no Netlify Drop.
+
+A imagem convite-laura.jpeg deve permanecer na mesma pasta do index.html.
